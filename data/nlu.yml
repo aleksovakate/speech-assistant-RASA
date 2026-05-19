@@ -1,0 +1,503 @@
+version: "3.1"
+
+nlu:
+- intent: out_of_scope
+  examples: |
+    - I am hungry 
+    - I want money 
+    - I want scholarship 
+    - I want my results
+    - Is there homework today?
+    - Where is Malaysia?
+    - Where is Macedonia?
+        
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+
+- lookup: country
+  examples: |
+    - Argentina
+    - Armenia
+    - Aruba
+    - Australia
+    - Belarus
+    - Belgium
+    - Brazil
+    - Bulgaria
+    - Canada
+    - Croatia
+    - Chile
+    - China
+    - Hong Kong
+    - Colombia
+    - Cyprus
+    - Czech Republic
+    - Denmark
+    - Ecuador
+    - Estonia
+    - Ethiopia
+    - Finland
+    - France
+    - Georgia
+    - GB
+    - Greece
+    - Honduras
+    - Hungary 
+    - India
+    - Indonesia
+    - Ireland
+    - Italy 
+    - Japan
+    - Jordan
+    - Korea 
+    - Latvia
+    - Lebanon
+    - Lithuania
+    - Luxembough
+    - Malaysia
+    - Malta
+    - Mexico
+    - Mongolia
+    - Namibia
+    - Netherlands
+    - New Zealand
+    - Norway 
+    - Paraguay 
+    - Peru 
+    - Poland
+    - Portugal 
+    - Romania
+    - Russia
+    - Slovakia
+    - Slovenia
+    - Spain
+    - Sweden
+    - Switzerland
+    - Taiwan
+    - Turkey 
+    - Ukraine
+    - Uruguay 
+    - USA 
+
+- lookup: university
+  examples: |
+    - Universidad de San Martin 
+    - Russian-Armenian University
+    - University of Aruba
+    - University of the Sunshine Coast
+    - Campus 02 Fachhochschule der Wirtschaft GmbH
+    - IMC FH Kreams, University of Applied Management Science
+    - Fachhochschule Kaernten
+    - FH Wien der WKW, University of Applied Science for Management and Communication
+    - Belarusian National Technical University
+    - Belarus State Economic University
+    - Artevelde University College
+    - Thomas More Kempen
+    - University Colleges Leuven-Limburg
+    - Universidade de Fortaleza
+    - Universidade de Ouro Preto
+    - Universidade Federal do Espirito Santo
+    - Universidade Sagrado Coracao
+    - American University in Bulgaria
+    - Technical University of Sofia
+    - Angel Kanchev University
+    - Universty of Economics
+    - Varna Free University 
+    - Prof. Dr. Asen Zlatarov University 
+    - Lakehead University 
+    - Vancouver Island University 
+    - Universidad Austral de Chile
+    - Funfacion Instituto Professional Duoc Uc
+    - Universidad Mayor
+    - The Hong Kong Polytechnic University 
+    - Jiangnan University 
+    - Shandong Jianzhu University 
+    - Chongqing University of Post and Telecommunication 
+    - Jimei University 
+    - Honghe Universtiy 
+    - Shenzhen Technology University 
+    - Universidad Nacional de Colombia
+    - University of Zagreb
+    - University of Osijek
+    - Algebra University College
+    - University of Nicosia
+    - Frederick University Cyprus
+    - Mendel Unversity 
+    - Tomas Bata University 
+    - Universtiy of West Bohemia
+    - Institute of Technology and Business
+    - University of South Bohemia
+    - Institute of Hospitality Management
+    - Metropolitan University 
+    - University of Economics, Prague
+    - University of SOuthern Denmark
+    - Universidad Internacional del Ecuador
+    - TKK University of Applied Sciences
+    - Addis Ababa Institute of Technology 
+    - Wollega University 
+    - Hame University of Applied Sciences
+    - Lapland University of Applied Sciences
+    - Satakunta University of Applied Sciences
+    - Seinajoki University of Applied Sciences
+    - Savonia University of Applied Sciences 
+    - Universite de Savoi Mont Blanc
+    - IDRAV International School of Management
+    - ISEN
+    - ECAM Strasbourg
+    - Universite de Bourgogne
+    - Universite de Nantes
+    - Tbilisi Open University
+    - Guram Tavartkiladze Tbilisi Teaching University
+    - Staffordshire University 
+    - Edinburg Napier University 
+    - Northumbria University 
+    - University of the West of Scotland
+    - National Technical University of Athens
+    - University of West Attica
+    - International Hellenic Universtiy 
+    - Technological Educational INstitute of Western Greece
+    - Universidad de Tecnologica de Honduras
+    - Budapest University of Technology and Economics
+    - Andrassy Universitat
+    - Szent Istvan Univeristy 
+    - Eotvos Jozsef College
+    - Szechenyi Istvan University 
+    - Indian Institute of Technology 
+    - Syarif Hidayatullah State Islamic University 
+    - Munster Technological University 
+    - Griffith College
+    - Universita Degli Studi di Cagliari
+    - Universita Ca'Foscari Venezia
+    - Universita Di Pisa
+    - Uniersita Degli Studi di Trento 
+    - Universita degli Studi dell'Insubria
+    - Kansai Gaidai University 
+    - German-Jordanian University 
+    - Inha University 
+    - Konkuk University 
+    - Incheon National University 
+    - Universtiy of Ulsan 
+    - Kongju National University 
+    - Gyeongsang National University 
+    - Kookmin University 
+    - Duksung Women's University 
+    - Hallym University 
+    - Universtiy of LAtvia
+    - Riga Technical Universtiy 
+    - Daugavpils University 
+    - Rezeknes Augstskola
+    - Ventspiils Universtiy of Applied Sciences
+    - Rafik Hariri Uniersity 
+    - Kazimieras Simonavicuis University 
+    - Universite du Luxembourg
+    - University Malaysia Pahang
+    - University of Malta
+    - Universidad de Colima
+    - Universidad del Valle de Atemajac
+    - Universidad del Valle de Mexico
+    - Universidad Marista de Merida
+    - Universidad TEC Milenio
+    - Mongolian National University of Medical Sciences
+    - Seruuleg University
+    - Namibia University of Science and Technology 
+    - Rotterdam University of Applied Sciences
+    - Fontys Universtiy of Applied Sciences
+    - Avans Hogeschool Breda
+    - HZ UAS Vlissingen
+    - Eastern Institute of Technology 
+    - Molde University College
+    - University of Agder
+    - Universidad Autonoma de Asuncion 
+    - Universidad Peruana de Ciencias Aplicadas
+    - Politechnika Slaska
+    - Katowice School of Technology 
+    - University of Economics, Katowice
+    - Technical Universtiy Kielce
+    - Cracow University of Economics
+    - Technical University of Lodz
+    - University College of Enterprise and Administration
+    - University of Bilsko-Biala
+    - Instituto Politenico do Porto
+    - University of the Azores
+    - Instituto Politecnico do Cavado e do Ave
+    - West University of Timisoara
+    - Universtiy Aurel Vlaicu
+    - Lucian Blaga University of Sibiu 
+    - University Politehnica Bucarest
+    - Kuban State Uniersity 
+    - Saint Petersburg Electrotechnical University 
+    - Moscow Power Engineering Institute
+    - People's Friendship University of Russia
+    - Romsk State University 
+    - Saint Petersburg National Research University 
+    - Alexander Dubcek University of Trencin 
+    - Matej Bel University 
+    - Slovak University of Technology 
+    - Slovak University of Agriculture
+    - University of Zilina
+    - Josef Stefan International Postgraduate School 
+    - Universidad Rey Juan Carlos
+    - Universidad Antonio de Nebrija 
+    - Universitat Autonoma de Barcelona 
+    - Universitat Politecnica de Catalunya 
+    - University of Vic, Central University of Catalonia
+    - University of Salamanca
+    - University of the Basque Country 
+    - Universidad de Burgos
+    - Universidad Politenica de Valencia
+    - Universidad de Jaen 
+    - Universidad de Leon 
+    - Escuela de Turismo de Baleares
+    - Universidad de Cantabria
+    - Universidad Europea de Valencia 
+    - Universidad de Valladolid
+    - Universidad La Laguna
+    - Universidad Las Palmas de Gran Canaria
+    - Universidad San Jorge
+    - Karlstad University 
+    - Bern University of Applied Science
+    - Chung Yuan Christian University 
+    - National Chung Cheng University, College of Management 
+    - Da-Yeh University
+    - Tatung University 
+    - Instanbul Kultur University 
+    - Instanbul Medipol Universtiy 
+    - Dokuz Eylul Universitesi 
+    - University of Kocaeli 
+    - Abdulla Gul University 
+    - West Ukrainian National Universtiy 
+    - Kherson State University 
+    - National Health Care Universtiy of Ukraine 
+    - Universidad Catolica del Uruguay
+    - Muskingum University 
+    - Clarion University of Pennysylvania
+    - Haiwaii Pacific University 
+    - University of California  
+
+- lookup: semester_date
+  examples: |
+    - January-April
+    - January-May
+    - January-June
+    - January-July
+    - February-July
+    - February-June
+    - February-September
+    - February-May
+    - February-August
+    - March-July
+    - March-June
+    - March-August
+    - March-September
+    - July-November
+    - July-February
+    - August-December
+    - August-January
+    - August-November
+    - August-February
+    - September-January
+    - September-February
+    - September-December
+    - October-February
+    - October-January
+
+- lookup: language
+  examples: |
+    - Spanish
+    - English
+    - German
+    - Portuguese
+    - Chinese
+    - French
+    - Greek
+    - Italian
+
+- lookup: study_field
+  examples: |
+    - Business Studies
+    - ICT
+    - Economics
+    - Management and Administration
+    - Double Degree
+    - Tourism
+    - Electrical and Civil Engineering
+    - Civil Engineering
+    - Mechanics
+    - Electrical Engineering
+    - Mechatronics
+    - Business and Administration
+    - Engineering
+    - Applied Psychology
+    - Engineering Trades
+    - Business and Management
+    - Journalism
+    - International Relations
+    - Computing
+    - Mechanical Engineering
+    - Health
+    - Computer Science
+    - Media
+    - Business Logistics
+    - Building and Civil Engineering
+    - Engineering and Automation 
+    - Health Science
+    - Media Technology Animation 
+    - PhD
+    - Nursing
+    - Therapy 
+    - Therapy and Rehabilitation 
+    - All study programs
+    - Trading Science
+    - Law
+    - Medical Informatics
+    - Electronics
+
+- intent: ask_about_countries # general question about offered countries
+  examples: |
+    - what countries are available for semester abroad?
+    - Which countries can I go for my study abroad?
+    - What countries are partner universities with DIT?
+    - Where can I go for an exchange semester?
+    - Where can I do my exchange semster?
+    - What countries does DIT offer for an exchange abroad?
+    - Where can I go for a semster abroad?
+    - which coutries are offered for a semseter abroad?
+    - where can I go broad? 
+    - What countries can I choose from for a semester abroad?
+
+- intent: ask_what_country # ask about specific country
+  examples: |
+    - is [Argentina](country) available for semester abroad?
+    - is [Brazil](country) offered for a semster abroad?
+    - is [Korea](country) available for semester abroad?
+    - is [Austria](country) available for semester abroad?
+    - can I do semester abroad in [Malaysia](country)?
+    - can I do semester abroad in [Switzerland](country)?
+    - can I do semester abroad in [Taiwan](country)?
+    
+
+- intent: ask_about_unis # general question about offered unis
+  examples: |
+    - are there any partner universites available for semester abroad?
+    - which university can I go to for semester abroad?
+    - what are the partner universities available for semester abroad?
+    - which university is available for me to choose for a semester abroad?
+    - can I choose which university to do my semester abroad?
+    - which university can I choose to go to for my semester abroad?
+    - which universites are available for an exchange abroad?
+    - at which uni can I do my semster abroad?
+    
+- intent: ask_what_study_field 
+  examples: |
+    - What study fields are offered?
+    - what type of courses are offered by the partner unis?
+    - What type of study fields are offerd for a study abroad?
+    - what study field is available in [Lakehead University](uniersity)?
+    - can I do [Engineering](study_field) in [Universidad de San Martin](university)?
+    - what are the available courses I can take during my semester abroad?
+      
+- intent: ask_semester_dates  
+  examples: |
+    - when is the winter semester?
+    - when is the summer semester?
+    - what are the months I can do semester abroad in [Lakehead University](university)?
+    - When does the semster start in [Lakehead University](university)? 
+
+- intent: know_more_specific_uni # ask about specific uni
+  examples: |
+    - I would like to know more about [University of Aruba](university)
+    - tell me more about [Russian-Armenian University](university)
+    - tell me about [Artevelde University College](university)
+    - more info on [Lakehead University](university)
+    - info on [Vancouver Island University](university)
+    - more about [Universidad Mayor](university)
+    - In which country is [Lakehead University](university)?
+    - where is [Lakehead University](university)? 
+
+- intent: ask_study_language 
+  examples: |
+    - which language is used for a study abroad?
+    - what language do I need for my semester abroad?
+    - what are the required languages for a study abroad?
+    - what study language is used?
+    - which study language is used?
+    - what study language is used in [Universidad Mayor](university)?
+    - Do I need to know [English](language) to do semester abroad at [Lakehead University](university)?
+    
+      
+  
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+
+- intent: affirm
+  examples: |
+     - yes
+     - Yes
+     - That's right
+     - that's right
+     - true
+     - correct
+     - indeed
+     - yeah
+     - Indeed
+     - Yeah
+     - True
+     - y
+     - of course
+    
+- intent: deny
+  examples: |
+    - no
+    - n
+    - No
+    - Nope
+    - False
+    - false
+    - never
+    - Not allowed
+    - not allowed
+    - not really
+
+- intent: thanks_bot
+  examples: |
+    - thanks
+    - thank you
+    - thanks a lot
+    - Thank you 
+    - Thanks
+    - thank you very much
+    - perfect, thank you
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - Are you a bot?
+    - are you a bot
+    - are you a human?
+    - Are you a human?
+    - are you a robot?
+    - am I talking to a robot or human?
+    - am I talking to a human?

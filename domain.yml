@@ -1,0 +1,112 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_challenge
+  - thanks_bot
+  - out_of_scope
+  - ask_about_countries
+  - ask_what_country
+  - ask_about_unis
+  -  ask_what_study_field 
+  - ask_semester_dates
+  - know_more_specific_uni
+  - ask_study_language
+
+responses:
+  utter_out_of_scope:
+  - text: "Sorry, that question is not on my map."
+  
+  utter_greet:
+  - text: "Hey! Im Eurus AI, the world traveller!"
+  - text: "Hi! I am Eurus AI!"
+  - text: "Hi! It's Eurus AI!"
+  - text: "Hello! I am Eurus AI!"
+  
+  utter_condition:
+  - text: "Are you an undergraduate student at DIT?"
+  - text: "Are you pursuing your Bachelor degree right now?"
+  - text: "Are you a bachelor student?"
+  - text: "Are you an undergraduate student?"
+
+  utter_sorry:
+  - text: "I am sorry to inform you that only undegraduate students can go abroad for now "
+  - text: "Unfortunately, only student pursuing their bachelor degree can do a semster abroad."
+  - text: "Sadly, only undergraduate students can participate in an exchange abroad."
+
+  utter_continue:
+  - text: "Awesome, lets continue with your journey..."  
+  - text: "Thats perfect, lets continue then..."
+  - text: "Great, carry on!"
+  - text: "Great, lets pick your next destination..."
+  - text: "Awesome, now we can continue..."
+ 
+  utter_countries:
+  - text: "DIT offers 62 countries, if you are interested in knowing all of them check the website."
+
+  utter_unis:
+  - text: "DIT offers over 130 universities, if you are interested in knowing all of them check the website."
+  
+  utter_rephrase:
+  - text: "Sorry, Im not sure I understood that. Could you rephrase it?"
+  
+  utter_atyourservice:
+  - text: "Always at your service :)"
+
+  utter_goodbye:
+  - text: "Bye"
+
+  utter_iamabot:
+  - text: "I am a bot, powered by Rasa."
+
+entities: 
+  - country
+  - university
+  - semester_date
+  - language
+  - study_field
+
+slots:
+  country:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: country
+
+  university:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: university
+
+  semester_slot:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: semster_date
+    
+  language_slot:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: language
+
+  study_fields_and_agreements:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: study_field
+
+actions:
+    - uni_info
+    - action_study_fields
+    - action_language_general
+    - action_semester_dates
+    - action_check_country
+    
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,74 @@
+version: "3.1"
+
+stories:
+# ------------- greeting -----------------------------
+- story: greet a bachelor student
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - action: utter_condition
+  - intent: affirm
+  - action: utter_continue
+
+
+- story: greet not a bachelor student
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - action: utter_condition
+  - intent: deny
+  - action: utter_sorry
+
+# ------------------------------ dialogs --------------------------------------------------------------
+- story: dialog 1
+  steps:
+  - intent: ask_about_countries
+  - action: utter_countries
+
+- story: dialog 2
+  steps:
+  - intent: ask_about_unis
+  - action: utter_unis
+  
+- story: dialog 3 ask about specific uni 
+  steps:                
+  - intent: know_more_specific_uni
+    entities:
+    - university: "University of Aruba"
+  - action: uni_info
+ 
+- story: dialog 4      # ask about study field
+  steps:
+  - intent: ask_what_study_field
+    entities:
+    - university: "University of Aruba"
+  - action: action_study_fields  
+
+- story: dialog 4.1 
+  steps:
+  - intent: ask_what_study_field
+    entities:
+    - university: "University of Aruba"
+    - study_field: "Engineering"
+  - action: action_study_fields 
+
+- story: dialog 6.2    # ask about languages
+  steps:
+  - intent: ask_study_language
+    entities:
+    - university: "University of Aruba"
+  - action: action_language_general
+
+- story: dialog 5     # ask about semster dates
+  steps:
+  - intent: ask_semester_dates
+    entities:
+    - university: "Lakehead University"
+  - action: action_semester_dates
+
+- story: dialog 51
+  steps:
+  - intent: ask_what_country
+    entities:
+    - country: "some country"
+  - action: action_check_country
