@@ -31,6 +31,7 @@ It extracts the relevant entity (country, university, language, etc.) from the u
 - **Test stories** — automated conversation testing via `rasa test`
 
 ## Project structure
+```
 .
 ├── actions/          # Custom Python actions
 ├── data/
@@ -42,7 +43,8 @@ It extracts the relevant entity (country, university, language, etc.) from the u
 ├── config.yml        # Rasa pipeline configuration
 ├── domain.yml        # Slots, entities, response templates
 ├── endpoints.yml     # Action server endpoint config
-└── creden
+└── credentials.yml   # Channel configurations
+```
 
 
 ## Running locally
